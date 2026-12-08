@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <title>BT Media Keys — Configurações</title>
+  <link rel="stylesheet" href="ui.css">
+</head>
+<body>
+  <div class="page">
+    <h1>BT Media Keys</h1>
+    <p class="note">Padrões globais valem para qualquer site sem regra própria. Para configurar um site, abra-o e clique no ícone da extensão.</p>
+
+    <h2>Padrão global</h2>
+    <div class="panel">
+      <label class="row"><span>Ativo por padrão</span><input type="checkbox" id="enabled"></label>
+      <label class="row"><span>Avançar / Retroceder</span>
+        <select id="nextPrevMode">
+          <option value="auto">Automático (perfil do site)</option>
+          <option value="track">Trocar faixa / vídeo</option>
+          <option value="seek">Pular segundos</option>
+          <option value="disabled">Ignorar</option>
+        </select></label>
+      <label class="row"><span>Segundos ao pular</span><input type="number" id="seekSeconds" min="1" max="600"></label>
+      <label class="row"><span>Play/Pause pelo estado real da mídia</span><input type="checkbox" id="toggleMode"></label>
+      <label class="row"><span>Mostrar aviso na tela</span><input type="checkbox" id="osd"></label>
+      <label class="row"><span>Sincronizar estado com o sistema<small>mantém o Windows sabendo se está tocando ou pausado</small></span><input type="checkbox" id="syncState"></label>
+      <div class="actions"><button id="saveGlobal" class="primary">Salvar padrão</button><span id="globalStatus" class="note"></span></div>
+    </div>
+
+    <h2>Regras por site</h2>
+    <table>
+      <thead><tr><th>Domínio</th><th>Ativo</th><th>Avançar/Retroceder</th><th>Seletores</th><th></th></tr></thead>
+      <tbody id="sites"></tbody>
+    </table>
+    <div class="actions">
+      <input type="text" id="newHost" placeholder="exemplo.com">
+      <button id="addHost">Adicionar regra</button>
+    </div>
+
+    <h2>Backup</h2>
+    <p class="note">Exporta / importa todas as configurações em JSON.</p>
+    <textarea id="json" spellcheck="false"></textarea>
+    <div class="actions">
+      <button id="export">Exportar</button>
+      <button id="import">Importar</button>
+      <span id="jsonStatus" class="note"></span>
+    </div>
+  </div>
+  <script src="../shared/defaults.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

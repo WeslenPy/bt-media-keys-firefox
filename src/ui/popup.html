@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="ui.css">
+</head>
+<body class="popup">
+  <header>
+    <div class="title">BT Media Keys</div>
+    <div id="host" class="host">—</div>
+    <div id="profile" class="badge" hidden></div>
+  </header>
+
+  <section id="perm" class="panel" hidden>
+    <p>A extensão ainda não tem permissão para rodar nos sites.</p>
+    <button id="grant" class="primary">Conceder acesso aos sites</button>
+  </section>
+
+  <section id="unsupported" class="panel" hidden>
+    Esta página não pode ser controlada (páginas internas do Firefox, addons.mozilla.org) ou foi aberta antes da extensão ser instalada — recarregue a aba.
+  </section>
+
+  <main id="main" hidden>
+    <div class="test" title="Testar as ações neste site">
+      <button data-act="previoustrack" title="Anterior">⏮</button>
+      <button data-act="playpause" title="Play/Pause">⏯</button>
+      <button data-act="nexttrack" title="Próxima">⏭</button>
+    </div>
+
+    <label class="row"><span>Regra para o domínio<small>vale para subdomínios também</small></span>
+      <input type="text" id="ruleKey" size="18"></label>
+    <label class="row"><span>Ativo neste site</span><input type="checkbox" id="enabled"></label>
+    <label class="row"><span>Avançar / Retroceder</span>
+      <select id="nextPrevMode">
+        <option value="auto">Automático (perfil do site)</option>
+        <option value="track">Trocar faixa / vídeo</option>
+        <option value="seek">Pular segundos</option>
+        <option value="disabled">Ignorar</option>
+      </select></label>
+    <label class="row"><span>Segundos ao pular</span><input type="number" id="seekSeconds" min="1" max="600"></label>
+    <label class="row"><span>Play/Pause pelo estado real<small>corrige fone que manda "play" com vídeo tocando</small></span>
+      <input type="checkbox" id="toggleMode"></label>
+    <label class="row"><span>Mostrar aviso na tela</span><input type="checkbox" id="osd"></label>
+    <label class="row"><span>Bloquear pop-ups / novas abas<small>anúncios que abrem aba ao clicar na página</small></span>
+      <input type="checkbox" id="blockPopups"></label>
+
+    <details id="selectors">
+      <summary>Seletores CSS personalizados (opcional)</summary>
+      <p class="note">Se preenchido, clica no elemento em vez do comportamento padrão.</p>
+      <div class="sel"><label for="sel-playpause">Play/Pause</label><input type="text" id="sel-playpause" placeholder=".play-button"></div>
+      <div class="sel"><label for="sel-play">Play</label><input type="text" id="sel-play"></div>
+      <div class="sel"><label for="sel-pause">Pause</label><input type="text" id="sel-pause"></div>
+      <div class="sel"><label for="sel-next">Próxima</label><input type="text" id="sel-next"></div>
+      <div class="sel"><label for="sel-prev">Anterior</label><input type="text" id="sel-prev"></div>
+    </details>
+
+    <div class="actions">
+      <button id="save" class="primary">Salvar para este site</button>
+      <button id="reset" class="danger">Remover regra</button>
+    </div>
+    <div id="status"></div>
+
+    <h3>Comandos recebidos nesta aba</h3>
+    <ol id="hits" class="hits"></ol>
+  </main>
+
+  <footer><a href="#" id="openOptions">Configurações gerais</a></footer>
+
+  <script src="../shared/defaults.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
